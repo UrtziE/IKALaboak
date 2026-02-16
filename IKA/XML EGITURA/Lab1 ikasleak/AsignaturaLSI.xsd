@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+    xmlns:gd="http://www.guiaDocente.org"
+    xmlns:lsi="http://www.asignaturaLSI.org"
+    
+    targetNamespace="http://www.asignaturaLSI.org"
+    elementFormDefault="qualified"
+    >
+    
+    <xs:import namespace="http://www.guiaDocente.org" schemaLocation="GuiaDocente.xsd"/>
+    
+    <xs:complexType name="AsignaturaLSIT">
+        <xs:complexContent>
+            <xs:extension base="gd:AsignaturaT">
+                <xs:sequence>
+                    <xs:element ref="lsi:LabDescripcion" minOccurs="0"/>
+                    
+                </xs:sequence>
+                <xs:attribute name="Laboratorio" type="lsi:LaboratorioT" use="optional"/>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+    
+    <xs:complexType name="AsignaturaConLaboratorioT">
+        <xs:complexContent>
+            <xs:restriction base="lsi:AsignaturaLSIT">
+                
+                <xs:sequence>
+                    <xs:element ref="gd:NomAsig"/>
+                    <xs:element ref="gd:ProfNom" maxOccurs="1"/>
+                    <xs:element ref="gd:Objetivos" />
+                    <xs:element ref="gd:Contenido" minOccurs="0"/>
+                    <xs:element ref="gd:Creditos" minOccurs="0"/>
+                </xs:sequence>
+                <xs:attribute name="Laboratorio" type="lsi:LaboratorioT" use="required"/>
+                
+            </xs:restriction>
+        </xs:complexContent>
+    </xs:complexType>
+    
+    <xs:element name="LabDescripcion">
+        <xs:complexType mixed="true">
+            <xs:sequence>
+                <xs:element name="recurso"  minOccurs="1" maxOccurs="1">
+                    <xs:complexType >
+                        <xs:simpleContent>
+                            <xs:extension base="xs:string">
+                                <xs:attribute name="facilitadoPorFacultad" type="xs:boolean"/>
+                            </xs:extension>
+                        </xs:simpleContent>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    
+    <xs:simpleType name="LaboratorioT">
+        <xs:restriction base="xs:string">
+            <xs:length value="4"/>
+            <xs:pattern value="[1234].A[123]"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+ 
+</xs:schema>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://www.company.org"  xmlns:co="http://www.company.org"
+    targetNamespace="http://www.company.org"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified"
+    xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" vc:minVersion="1.1">
+    
+    <xs:element name="Company">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Department" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <!-- 1.galdera -->
+            <xs:assert test="sum(co:Department/co:Employee/co:Salary)&lt;=100000"></xs:assert>
+            <!-- 2.galdera -->
+            <xs:assert test="every $langile in co:Department/co:Employee satisfies $langile/co:Salary > 10"></xs:assert>
+            <!-- 9.1 galdera -->
+            <xs:assert test="every $langile in co:Department/co:Employee[@manager_id] satisfies every 
+                $manager in co:Department/co:Employee[not(@manager_id)] satisfies
+                $langile/co:Salary &lt; $manager/co:Salary"/>
+            <!-- 9.2.galdera -->
+            <xs:assert test="max(co:Department/co:Employee[@manager_id]/co:Salary)&lt;min(co:Department/co:Employee[not(@manager_id)]/co:Salary)"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="Department">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Employee" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="abbr" use="required" type="xs:NCName"/>
+            <xs:attribute name="name" use="required"/>
+            <!-- 3.galdera -->
+            <xs:assert test="sum(co:Employee/co:Salary)&lt;=20000"></xs:assert>
+            <!-- 5.galdera -->
+            <xs:assert test="count(co:Employee[not(@manager_id)]) &lt;= 3"/>
+            <!-- 7.galdera -->
+            <xs:assert test="if(@name= 'Marketing') then 
+                every $langile in co:Employee[@manager_id] satisfies $langile/co:Salary &lt; 1000
+                else true()"/>
+            <!-- 8.galdera -->
+            <xs:assert test="max(co:Employee[@manager_id]/co:Salary)&lt;min(co:Employee[not(@manager_id)]/co:Salary)"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="Employee">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Name" type="xs:string"/>
+                <xs:element name="Salary" type="xs:integer"/>
+            </xs:sequence>
+            <xs:attribute name="id" use="required" type="xs:integer"/>
+            <xs:attribute name="manager_id" type="xs:integer"/>
+            <!-- 4.galdera -->
+            <xs:assert test="co:Salary &gt;=5"></xs:assert>
+            <!-- 6.galdera -->
+            <xs:assert test="if(@id and @manager_id) then @id!=@manager_id else true()"/>
+            
+           
+        </xs:complexType>
+    </xs:element>
+    
+</xs:schema>
+

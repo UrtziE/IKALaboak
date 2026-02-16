@@ -1,0 +1,11 @@
+moviesGoya.xsd eskemak komodina zorrotz prozesatzeko ezarri du (processContents= "strict") Zer usan nahi du horrek? Aldatu processContents= "skip"-era, eta sartu award elementu bat rango horretan. Zer gertatzen da?
+1- Strict-ek esan nahi du, balidazioan elementuaren definizioa eskeman bilatuko duela, ez badago eskeman, errorea emango du.
+2- Skip-ek esan nahi du, ez duela eskema bilatuko balidazioan, zaborra egoteko arriskua.
+
+Imajinatu zinema akademiak (moviesGoya.xsd eskemaren jabea) EZ duela nahi movieT-k espezializatua izatea. Nola lor zenezake? Begira ezazu.
+1- final="restriction" movieT-ri atributu gisa edo final="#all".
+
+<award> aktoreek, zuzendariek eta filmek izan dezaketen elementu bat da. Hala ere, "MejorActor" balioa <actor> elementu batean bakarrik izan dezake, baina ez luke zentzurik izango <producer> elementu batean egoteak. Hau bermatzen al da momentu honetan dugun ezarpenarekin? Era berean, aktore bakarrak izan dezake sari hori. Hau da, ez du zentzurik “MejorActor” saria duen aktore bat baino gehiago egoteak. Nola bermatu dezakegu hau?
+1- Momentu honetan konfiguratutakoarekin ezin da.
+2- Sari bat aktoreak bakarrik izateko, hau da, "Mejor Actor", aktoreT definitu beharko litzateke, elementu bat izateko sari hori izan dezakeena edo ez.
+3- unique erabili beharko litzateke... ez dugu eman.

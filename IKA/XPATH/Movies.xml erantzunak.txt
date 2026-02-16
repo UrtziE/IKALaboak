@@ -1,0 +1,28 @@
+Movies.xml erantzunak:
+
+
+1-//movie[actor='Nicolas Cage']/actor[text()='Nicolas Cage']
+2-//movie[@year='1992']/producer
+3-//movie[count(actor)>=3]/title
+4-//movie[actor[contains(text(),'Cage')]]/title
+5-//movie[@type='comedy']/preceding-sibling:: movie/title| //movie[@type='comedy']/following-sibling::movie/title
+//movie[@type='comedy']/(following-sibling::movie | preceding-sibling::movie)[@type !='comedy']/title
+
+
+//movie[@type='comedy']/preceding-sibling:: movie/title| //movie[@type='comedy']/following-sibling::movie[@type!='comedy']/title
+
+6-//movie[@type='comedy'][2]/following-sibling:: movie/title
+7-//movie[actor[normalize-space(.)=normalize-space(parent:: movie/producer)]]
+8-//movie[count(child::movie)=count(child::movie[@year='1992'])
+and
+contains(string(producer),'Wood')
+]/title
+
+9-//movie[
+    actor[
+        contains(
+            string(../producer), 
+            substring-after(normalize-space(.) , ' ')
+        )
+    ]
+]/title

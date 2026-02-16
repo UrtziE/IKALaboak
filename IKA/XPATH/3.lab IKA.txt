@@ -1,0 +1,60 @@
+1-bi esamolderen artean: • /movies/movie and /movies/movie/* • /movies/movie/* and /movies/movie/node()
+1.1 true 
+1.2 true
+/movies/movie/* hartu egiten ditu moviek barruan dituzten seme guztien datuak zuriune eta comentario gabe
+/movies/movie hartu egiten du movie elementu GUZTIA itzultzen du
+/movies/movie/node()-k lehenengoaren berdina baina komentarioak eta zuriuneak ere hartzen ditu
+2-bi esamolderen artean • /movies/movie/element() • /movies/movie/descendant::element()
+2.1 element() da * -ren berdina 
+2.2
+descendant:: element() Ethan
+                       Coen
+		       1234
+		       abc
+element() Ethan Coen
+element-ek uneko nodeoen elementuak ditu, gehienez elementuen hurbileko umea ikusi dezakezu. descendant element()-ek uneko nodoaren ume beheko guztiak erakusten ditu, hau da umeen umeen umeak ere.
+3-lau esamolderen artean: • //budget • //budget/* • //budget/text() • //budget/node()
+3.1             Without taking into account the cost of casting
+3.2 15000000 eta 30000
+3.3 Without taking into account the cost of casting
+
+3.4 Informazio guztia.
+
+//Budget egitean maila berako informazioa ikusten da, kasu honetan testu eta zuriuneak, hau da gurasoaren infoa.
+//Budget/* azpiko mailako informazioa ikusten da, hau da umeena.
+//Budget/text() egitean, budget-ek maila berean duen informazio guztia ikusten da hutsuneak barne
+//Budget/node() egitean, informazio guztia lortzenda, testua, umeak eta zuriuneak
+4-bi esamolderen artean: • /movies/movie/@* • /movies/movie/attribute()
+Berdina egiten dute, atributu guztien balioak erakutsi banaka
+5-bi esamolderen artean: • /movies/movie/director • /movies/movie/director/text()
+5.1 direktoreen etiketako informazioa
+5.2 berdina baina informazioa texto moduan
+6-hiru esamolderen artean: • //producer[name='Ethan'] • //producer[name='Ethan '] • //producer[normalize-space(name)='Ethan']
+6.1 producer guztia itzultzen du
+6.2Ezer ez du itzuli zuriuneagatik
+6.3 producer berdina itzultzen du baina egiten dueña da producer barruko name-ak espazioak kendu
+7-bi esamolderen artean: • /movies/movie[actor] • /movies/movie[not(actor)]
+7.1 Aktoreak dituzten pelikulak itzultzen ditu, bere atributuak printeatzen dira
+7.2 Aktoreak ez dituzten pelikulak itzuli
+8-bi esamolderen artean: • /movies/movie[actor='Nicolas Cage'] • /movies/movie[actor!='Nicolas Cage']
+8.1 pelikulak nikolas cage barruan dutenak, hau da aktoreetako bat nikolas cage da
+8.2 itzultzen ditu pelikulak non pelikulak duen aktore bakarra ez den nikolas cage, nikolas cage badu eta beste aktoreak sartu egiten da
+9-bi esamolderen artean: •  /movies/movie/producer/name • /movies//name
+9.1 producer etiketa barruko name izeneko etiketako balioak itzultzen ditu
+9.2 itzultzen du movie barruan name izena duen edozein etiketaren balioa
+10-bi esapideren artean: • //name • name
+10.1 bilaketa globala egiten du, dokumentu osoan
+10.2 bilaketa zuzena, hau da, seme zuzenak <name> duten begiratzen du,(KONTUZ NON DAGOEN KURTSOREA) 
+11-hiru esamolderen artean: • //movie/@type • //movie/@type/data() • //movie/@type/string()
+11.1 egiten du movie bakoitzaren @type balioa erakutsi, nodoa bat itzuliko du
+11.2 type atributuaren datu balioa itzultzen du
+11.3 itzuli egiten du type balioa string moduan
+12-hiru esamolderen artean. Begiratu ondo azken bien arteko desberdintasuna: • //writer/text() • //writer/distinct-values(text()) • distinct-values(//writer/text())
+12.1 itzuli egiten du writer guztiak barruand duten textua eta non dagoen noski
+12.2 honek ez du ondo funtzionatzen, distinct-values()-ek argumentu bat behar duelako, sekuentzia bat izaten dena eta hórrela egitean writer bakoitzeko saiatzen da egiten istantzia bat, baina ez du konparatzeko ezerrekin. 12.1-ekoak bezala funtzionatzen du
+12.3 itzuli egiten ditu writer-ek barruen dituzten texto ezberdinak, hau da, izen ezberdinak
+13-lau esamolderen artean. Bigarrenak zentzurik al du? • //movie/count(actor) • //movie/actor/count(.) • count(//movie/actor) • count(distinct-values(//movie/actor))
+13.1 kontatu pelikula bakoitzak zenbat aktore dituen
+13.2 bere burua kontatu egiten du, beraz ez du zentzurik, beti 1 da.
+13.3 kontatu egiten du pelikula guztietan zenbat aktore dauden, denetara
+13.4 kontatu egiten du pelikula guztietan zenbat aktore dezberdin dauden denetara

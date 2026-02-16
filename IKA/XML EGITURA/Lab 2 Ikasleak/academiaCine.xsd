@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:aca="http://www.academiaCine.org"
+  elementFormDefault="qualified"  
+  targetNamespace="http://www.academiaCine.org">
+  <xs:element name="goyaNominatedMovies">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="movie" type="aca:movieT" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:complexType name="movieT">
+    <xs:sequence>
+      <xs:element ref="aca:title"    />
+      <xs:element ref="aca:still"    />
+      <xs:element ref="aca:year"     />
+      <xs:element ref="aca:producer"  minOccurs="1" maxOccurs="unbounded" />
+      <xs:element ref="aca:director"    minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="aca:actor"      minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+
+  
+  <xs:element name="title"    type="xs:string"/>
+  <xs:element name="still"    type="xs:NCName"/>
+  <xs:element name="year"     type="xs:integer"/>
+  <xs:element name="producer" type="aca:producerT"  />
+  <xs:element name="director" type="aca:personT"   />
+  <xs:element name="actor"    type="aca:personT"  />
+  
+  <xs:complexType name="producerT">
+      <xs:sequence>
+        <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1"/>
+        <xs:any namespace="##any" minOccurs="0" maxOccurs="3" processContents= "strict"/>
+      </xs:sequence>
+    </xs:complexType>
+  
+ <xs:complexType name="personT">
+      <xs:sequence>
+        <xs:element name="forename" type="xs:NCName"/>
+        <xs:element name="surname" type="xs:NCName"/>
+        <xs:element name="sex" type="xs:NCName"/>
+        <xs:element name="birthdate" minOccurs="0" type="xs:date"/>
+        <xs:element name="picture" type="xs:string"/>
+        <xs:any namespace="##any" minOccurs="0" maxOccurs="3" processContents= "strict"/>
+      </xs:sequence>
+    </xs:complexType>
+ 
+</xs:schema>

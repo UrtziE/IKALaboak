@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:duty="http://www.duty.org"
+    targetNamespace="http://www.duty.org" elementFormDefault="qualified"
+    xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" vc:minVersion="1.1">
+    
+    
+    <xsd:element name="TeachingDuties" type="duty:TeachingDutiesT"/>
+    
+    <xsd:complexType name="TeachingDutiesT">
+        <xsd:sequence>
+            <xsd:sequence>
+                <xsd:element ref="duty:Lecturer" maxOccurs="unbounded"/>
+            </xsd:sequence>
+            <xsd:sequence>
+                <xsd:element ref="duty:Subject" maxOccurs="unbounded"/>
+            </xsd:sequence>
+        </xsd:sequence>
+
+    </xsd:complexType>
+
+
+    
+
+
+    <xsd:element name="Subject" type="duty:SubjectT"/>
+    <xsd:complexType name="SubjectT">
+        <xsd:sequence>
+            <xsd:element name="SubjectName" type="xsd:string"/>
+            <xsd:element name="TutorName" type="xsd:IDREF" maxOccurs="3"/>
+            <xsd:element name="Credits" type="xsd:double"/>
+            
+        </xsd:sequence>
+        <xsd:attribute name="term" type="xsd:string"/>
+
+    </xsd:complexType>
+    
+   
+
+    <xsd:element name="Lecturer" type="duty:LecturerT"/>
+    <xsd:complexType name="LecturerT">
+        <xsd:sequence>
+            <xsd:element name="LecturerName" type="xsd:ID" maxOccurs="3"/>
+            <xsd:element name="TotalLoad" type="xsd:double"/>
+            <xsd:element name="ResearchLoad" type="xsd:double"/>
+            <xsd:element name="TeachingLoad" type="xsd:double"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>

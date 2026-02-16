@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<TeachingDuties xmlns="http://www.duty.org" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:era="http://www.erasmus.org"
+    xsi:schemaLocation="http://www.duty.org TeachingDuties.xsd http://www.erasmus.org TeachingDutiesErasmus.xsd" 
+    
+    xsi:type="era:ErasmusTeachingDutiesT">
+    <Lecturer>
+        <LecturerName>OscarDiaz</LecturerName>
+        <TotalLoad>16</TotalLoad>
+        <ResearchLoad>10</ResearchLoad>
+        <TeachingLoad>7</TeachingLoad>
+    </Lecturer>
+    <Lecturer>
+        <LecturerName>FernandoFerreres</LecturerName>
+        <TotalLoad>16</TotalLoad>
+        <ResearchLoad>10</ResearchLoad>
+        <TeachingLoad>5</TeachingLoad>
+    </Lecturer>
+    <Lecturer>
+        <LecturerName>MarSegura</LecturerName>
+        <TotalLoad>16</TotalLoad>
+        <ResearchLoad>10</ResearchLoad>
+        <TeachingLoad>5</TeachingLoad>
+    </Lecturer>
+    <Lecturer>
+        <LecturerName>ArantzaIrastorza</LecturerName>
+        <TotalLoad>16</TotalLoad>
+        <ResearchLoad>10</ResearchLoad>
+        <TeachingLoad>5</TeachingLoad>
+    </Lecturer>
+    <Lecturer>
+        <LecturerName>TomasPerez</LecturerName>
+        <TotalLoad>16</TotalLoad>
+        <ResearchLoad>10</ResearchLoad>
+        <TeachingLoad>5</TeachingLoad>
+    </Lecturer>
+ 
+
+    <Subject term="First">
+        <SubjectName>DBD</SubjectName>
+        <TutorName>ArantzaIrastorza</TutorName>
+        <Credits>5</Credits>
+    </Subject>
+    <Subject term="First">
+        <SubjectName>ABD</SubjectName>
+        <TutorName>FernandoFerreres</TutorName>
+        <Credits>5</Credits>
+    </Subject>
+    <Subject term="First">
+        <SubjectName>IngSof</SubjectName>     
+        <TutorName>MarSegura</TutorName>
+        <Credits>5</Credits>
+    </Subject>
+    <Subject term="Second" xsi:type="era:ErasmusSubjectT">
+        <SubjectName>GAI</SubjectName>
+        <TutorName>OscarDiaz</TutorName>
+        <Credits>7</Credits>
+    </Subject>
+    <Subject term="First">
+        <SubjectName>DIS</SubjectName>
+        <TutorName>TomasPerez</TutorName>
+        <Credits>5</Credits>
+ </Subject>
+
+</TeachingDuties>

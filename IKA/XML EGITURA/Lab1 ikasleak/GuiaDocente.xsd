@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns="http://www.guiaDocente.org" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.guiaDocente.org" elementFormDefault="qualified">
+	
+	<xs:element name="GuiaDocente" type="GuiaDocenteT"/>
+
+
+	<xs:complexType name="GuiaDocenteT">
+		<xs:sequence>
+			<xs:element name="Asignatura" type="AsignaturaT" maxOccurs="unbounded"/>
+			<xs:element name="AsignaturaMasFascinante" type="xs:IDREF"/>
+			<xs:element name="DirectorDpto" type="xs:IDREF"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="AsignaturaT">
+		<xs:sequence>
+			<xs:element ref="NomAsig"/>
+			<xs:element ref="ProfNom" maxOccurs="3" />
+			<xs:element ref="Objetivos"/>
+			<xs:element ref="Contenido" minOccurs="0"/>
+			<xs:element ref="Creditos" minOccurs="0"/>
+			<xs:any namespace="##other"  minOccurs="0"  processContents="lax"/>
+		</xs:sequence>
+		<xs:attribute name="CodAsig" type="xs:ID"/>
+		<xs:attribute name="Tipo" type="xs:string"/>
+		<xs:attribute name="Cuatri" type="xs:string"/>
+		<xs:anyAttribute namespace="##other"/>
+		
+	</xs:complexType>
+	<xs:simpleType name ="NomAsigT">
+		<xs:restriction base= "xs:string">
+			<xs:enumeration value="DBD"/>
+			<xs:enumeration value="ABD"/>
+			<xs:enumeration value="GAI"/>
+			<xs:enumeration value="IngSof"/>
+		</xs:restriction>
+	</xs:simpleType> 
+	<xs:simpleType name ="CreditosT">
+		<xs:restriction base= "xs:integer">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="10"/>
+		</xs:restriction>
+	</xs:simpleType> 
+
+	<xs:element name="NomAsig" type="NomAsigT"/>
+	<xs:element name="ProfNom" type="xs:ID"/>
+	<xs:element name="DNIProf" type="xs:ID" substitutionGroup="ProfNom"/>
+	<xs:element name="CodProf" type="xs:ID" substitutionGroup="ProfNom"/>
+	<xs:element name="Objetivos" type="xs:string"/>
+	<xs:element name="Contenido" type="xs:string"/>
+	<xs:element name="Creditos" type="CreditosT"/>
+	
+
+	
+</xs:schema>

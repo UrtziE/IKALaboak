@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GuiaDocente xmlns="http://www.guiaDocente.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.guiaDocente.org GuiaDocente.xsd">
+    <Asignatura CodAsig="AlgebraLineal" Cuatri="PrimerCiclo" Tipo="Obligatoria">
+        <NomAsig>DBD</NomAsig>
+   
+        <DNIProf>D12345678</DNIProf>
+      
+        <Objetivos>Introducir al alumno los conceptos matematicos basicos (manejo de matrices, resolucion de sistemas de ecuaciones, aplicaciones lineales) que seran utilizados, posteriormente, en diversas GuiaDocente de la ingenieria.</Objetivos>
+        <Contenido> Tema 1 Matrices y Eliminacion Gaussiana Tema 2 Espacios Vectoriales Tema 3 Ortogonalidad Tema 4 Determinantes. </Contenido>
+    </Asignatura>
+    <Asignatura CodAsig="AnalisisMatematico" Cuatri="PrimerCiclo" Tipo="Obligatoria">
+        <NomAsig>ABD</NomAsig>
+        <CodProf>F1234</CodProf>
+        
+        <ProfNom>AmaiaGonzalez</ProfNom>
+        <Objetivos>Repaso y adquisicion de fundamentos matematicos, resaltando los metodos de razonamiento, deduccion y rigor que permitan estructurar un pensamiento cientifico asi como establecer metodos de computacion numerica.</Objetivos>
+        <Contenido>Tema 1 Numeros reales y complejos. Tema 2 Sucesiones numericas. Tema 3 Series numericas. Tema 4 Continuidad de funciones reales de variable real. </Contenido>
+    </Asignatura>
+    <Asignatura CodAsig="Calculo" Cuatri="PrimerCiclo" Tipo="Obligatoria">
+        <NomAsig>IngSof</NomAsig>
+        <ProfNom>MariaMartinez</ProfNom>
+        <ProfNom>MarSegura</ProfNom>
+        
+        <Objetivos>Que el alumno maneje funciones de varias variables, estudiando sus propiedades a traves de la diferencial. Que conozca las tecnicas de integracion, aplicandolas a problemas concretos, tanto en una como en varias variables.</Objetivos>
+        <Contenido> Tema 1 Continuidad de funciones de varias variables. Tema 2 Diferenciacion de funciones de varias variables. Tema 3 Estudio local de funciones de varias variables. </Contenido>
+        <Creditos>4</Creditos>
+    </Asignatura>
+
+</GuiaDocente>

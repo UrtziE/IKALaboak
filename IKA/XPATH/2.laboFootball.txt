@@ -1,0 +1,17 @@
+1."Giants" taldearen hiri berekoak diren taldeak, "Giants" taldea kenduta
+
+//teams/team[(city= //teams/team[name='Giants']/city)and (name!='Giants')]/name
+//team[//team[name='Giants']/city=city][name!='Giants']
+
+2."Giants" taldearen aurka jokatu duten taldeak
+//scores/score[home/competitor='Giants']/visitor/competitor | //scores/score[visitor/competitor='Giants']/home/competitor
+
+//team[name=//score[descendant::competitor='Giants']descendant::competitor][name!='Giants']
+
+3."Giants" taldearen Stadiumean jokatu duten taldeak (estadioaren izena ere fitxategitik atera behar da)
+
+distinct-values(//score/home[competitor=//team[stadium= //team[name='Giants']/stadium]/name]/competitor|
+
+//score/visitor[parent::score/home/competitor=//team[stadium= //team[name='Giants']/stadium]/name]/competitor
+
+|//team[name='Giants']/stadium)

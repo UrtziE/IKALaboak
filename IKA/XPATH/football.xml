@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<football>
+	<teams>
+		<team>
+			<name>Jets</name>
+			<city>New York</city>
+			<stadium>Giants Stadium</stadium>
+		</team>
+		<team>
+			<name>Giants</name>
+			<city>New York</city>
+			<stadium>Giants Stadium</stadium>
+		</team>
+		<team>
+			<name>Bills</name>
+			<city>Buffalo</city>
+			<stadium>Wilson Stadium</stadium>
+		</team>
+	</teams>
+	<scores>
+		<score>
+			<home>
+				<competitor>Jets</competitor>
+				<points>20</points>
+			</home>
+			<visitor>
+				<competitor>Giants</competitor>
+				<points>7</points>
+			</visitor>
+		</score>
+		<score>
+			<home>
+				<competitor>Giants</competitor>
+				<points>20</points>
+			</home>
+			<visitor>
+				<competitor>Ekatop</competitor>
+				<points>7</points>
+			</visitor>
+		</score>
+		<score>
+			<home>
+				<competitor>Bills</competitor>
+				<points>10</points>
+			</home>
+			<visitor>
+				<competitor>Jets</competitor>
+				<points>17</points>
+			</visitor>
+		</score>
+	</scores>
+</football>

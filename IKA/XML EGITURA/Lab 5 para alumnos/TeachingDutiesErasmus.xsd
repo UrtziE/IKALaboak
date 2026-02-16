@@ -1,0 +1,64 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.erasmus.org"
+    xmlns:era="http://www.erasmus.org" elementFormDefault="qualified"
+    xmlns:duty="http://www.duty.org" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" vc:minVersion="1.1">
+    
+    
+    <!-- 1.galdera -->
+    <xsd:import namespace="http://www.duty.org" schemaLocation="TeachingDuties.xsd"/>
+    <xsd:complexType name="ErasmusSubjectT">
+        <xsd:complexContent>
+            <xsd:extension base="duty:SubjectT">
+                <!-- 1.1galdera -->
+                <xsd:assert test="if(@term='First') then 
+                    duty:SubjectName='DBD' or duty:SubjectName='ABD' or duty:SubjectName='IngSoft' 
+                    else
+                    if(@term='Second') then 
+                    duty:SubjectName='GAI' or duty:SubjectName='DS' else true()"/>
+                <!-- 1.2galdera -->
+                <xsd:assert test="if (duty:Credits &lt; 4) then
+                    count(duty:TutorName) &lt;= 1 else true() "/>
+                
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="ErasmusTeachingDutiesT">
+        <xsd:complexContent>
+            <xsd:extension base="duty:TeachingDutiesT">
+                <!-- 2.1galdera -->
+                <xsd:assert test="every $lecturer in duty:Lecturer satisfies $lecturer/duty:TeachingLoad = sum(duty:Subject[duty:TutorName=$lecturer/duty:LecturerName]/duty:Credits)"/>
+                
+                <!-- 2.2galdera -->
+                <xsd:assert test="every $tutor in duty:Subject satisfies $tutor/duty:TutorName = duty:Lecturer/duty:LecturerName"/>
+                <!-- 2.3galdera -->
+                <xsd:assert test="every $lecturer in duty:Lecturer satisfies $lecturer/duty:LecturerName = duty:Subject/duty:TutorName"/>
+                <!-- 2.4 galdera --> 
+                <xsd:assert test="every $tutor in duty:Subject[@term='First'] satisfies  
+                    every $lecturer in duty:Lecturer[duty:LecturerName=$tutor/duty:TutorName]
+                    satisfies $lecturer/duty:ResearchLoad > 4"/>              
+               
+                <!-- 2.5 galdera -->
+                <xsd:assert test="some $tutor in duty:Subject[@term='First'] satisfies  
+                    some $lecturer in duty:Lecturer[duty:LecturerName=$tutor/duty:TutorName]
+                    satisfies $lecturer/duty:ResearchLoad > 4"/>
+            
+                <!-- 2.5 galdera -->
+                <xsd:assert test="some $tutor in duty:Subject[@term='First'] satisfies  
+                    some $lecturer in duty:Lecturer[duty:LecturerName=$tutor/duty:TutorName]
+                    satisfies $lecturer/duty:ResearchLoad > 4"/>
+                <!-- 2.6 galdera -->
+                <xsd:assert test="
+                    abs(sum(duty:Subject/duty:Credits )
+                    - sum(duty:Lecturer/duty:TeachingLoad ))&lt; 10
+                    "/>
+                <!-- Bonus 
+                <xsd:assert test="every $lecturer in duty:Lecturer satisfies
+                    abs(sum(duty:Subject[duty:TutorName=$lecturer/duty:LecturerName]/duty:Credits) 
+                    - $lecturer/duty:TeachingLoad )&lt; 10
+                    "/>-->
+                
+            </xsd:extension>
+            
+        </xsd:complexContent>
+    </xsd:complexType>
+</xsd:schema>

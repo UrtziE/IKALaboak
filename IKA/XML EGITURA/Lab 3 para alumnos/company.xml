@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Company xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" 
+    xmlns="http://www.company.org"
+    xs:schemaLocation="http://www.company.org companyParaLosAlumnos.xsd">
+    <Department name="Marketing" abbr="MARK">
+        <Employee id="13">
+            <Name>P. Pietersen</Name>
+            <Salary>3000</Salary>
+        </Employee>
+        <Employee id="23">
+            <Name>P. Pietersen</Name>
+            <Salary>3000</Salary>
+        </Employee>
+        <Employee id="33">
+            <Name>P. Pietersen</Name>
+            <Salary>5000</Salary>
+        </Employee>
+        <Employee id="14" manager_id="13">
+            <Name>S. Smit</Name>
+            <Salary>500</Salary>
+        </Employee>
+        <Employee id="12" manager_id="13">
+            <Name>J. Ramirez</Name>
+            <Salary>100</Salary>
+        </Employee>
+
+    </Department>
+
+    <Department name="Production" abbr="PRO">
+        <Employee id="15">
+            <Name>M.A. Nager</Name>
+            <Salary>501</Salary>
+        </Employee>
+        <Employee id="20" manager_id="15">
+            <Name>L.E. Ader</Name>
+            <Salary>11</Salary>
+        </Employee>
+    </Department>
+</Company>

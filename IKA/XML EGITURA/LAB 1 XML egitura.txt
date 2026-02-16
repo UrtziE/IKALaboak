@@ -1,0 +1,32 @@
+LAB 1 XML egitura:
+egoera. Dekanoak, GuiaDocente.xsd eskemaren arduradunak, sail bakoitzak bere irakasgaien berezitasunak gehitzea sustatu nahi du, AsignaturaT besterik gabe berrerabiltzea saihestuz. Nola sustatu dezaket?
+
+<xs:complexType name="AsignaturaT" abstract="true">
+
+Jarrita
+
+2. egoera. Dekanoak iritziz aldatu du. Dagoeneko nekatuta dago sailek beren irakasgaien berezitasunak gehitzeaz. Nola ekidin dezaket?
+
+<xs:complexType name="AsignaturaT" final="#all">
+<xs:complexType name="AsignaturaT" final="extension"> Hau hobe
+
+
+3. egoera. Errektoretzak dekanoaren arreta deitu du, sailei beren gaiak beren berezitasunekin deskribatzen ez uzteagatik. Fakultatea da Gida Didaktikoaz arduratzen dena, eta egoki iruditzen dion moduan jokatu dezake hemen. Hala ere, dekanoari gogorarazi diote irakasgaien deskribapenak EZ direla soilik Gida Didaktikoan erabiltzen, Unibertsitateko beste dokumentu askotan ere erabiltzen direla. Nola eragotzi lezake dekanoak Irakasgaien Gidaren barruan irakasgaien deskribapen espezifikoak erabiltzea, sailei beren IrakasgaiT espezialitateak sortzeko askatasuna kendu gabe?
+<xs:complexType name="AsignaturaT" block="extension">
+
+4. egoera. Dekano berria dugu (aurrekoak dimisioa aukeztu zuen XML-ekin gainezka zegoelako!!) Dekano berria ideia berriekin dator. Bere agintaldian errazagoa izango dela sailek zuzenean beren berezitasunak gehitzea dio, AsignaturaT espezializazioen beharrik gabe Gora dekano berria!!! Nola birdefinitu behar da GuiaDocente.xsd askatasun aire berri honekin?
+
+	<xs:complexType name="AsignaturaT">
+		<xs:sequence>
+			<xs:element ref="NomAsig"/>
+			<xs:element ref="ProfNom" maxOccurs="3" />
+			<xs:element ref="Objetivos"/>
+			<xs:element ref="Contenido" minOccurs="0"/>
+			<xs:element ref="Creditos" minOccurs="0"/>
+			<xs:any namespace="##other"  minOccurs="0"  processContents="lax"/>
+		</xs:sequence>
+		<xs:attribute name="CodAsig" type="xs:ID"/>
+		<xs:attribute name="Tipo" type="xs:string"/>
+		<xs:attribute name="Cuatri" type="xs:string"/>
+		<xs:anyAttribute namespace="##other"/>
+		

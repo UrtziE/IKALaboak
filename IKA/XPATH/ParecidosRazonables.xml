@@ -1,0 +1,166 @@
+<movies>
+    <movie type="mistery" rating="PG-13" review="2" year="1992">
+        <title>Raising Arizona</title>
+        <!--  They are brothers -->
+        <writer>Ethan Coen</writer>
+        <writer cod="1">Joel Coen</writer>
+        <producer>
+            <name> Ethan </name>
+            <surname> Coen </surname>
+            <license>
+                <american>1234</american>
+                <european>abc-10</european>
+            </license>
+        </producer>
+        <director>Joel Smith</director>
+        <actor>Joel Smith</actor>
+        <actor>Holly Coen</actor>
+        <actor>Nicolas Cage</actor>
+        <actor>John Goodman</actor>
+        <studio>Warner</studio>
+        <!--  from filmAffinity  -->
+        <comments>A classic one-of-a-kind screwball love story.</comments>
+        <budget>
+            Without taking into account the cost of casting
+            <staff>1500000</staff>
+            <script>30000</script>
+        </budget>
+    </movie>
+    <movie type="comedy" rating="PG-21" review="5" year="1992">
+        <title>Midnight Run</title>
+        <writer cod="2">George Gallo</writer>
+        <producer>
+            <name> Natalie </name>
+            <surname> Wood </surname>
+            <license>
+                <european>ace-10</european>
+            </license>
+        </producer>
+        <director>Joel Coen</director>
+        <actor>Nicolas Cage</actor>
+        <actor>Robert De Niro</actor>
+        <studio>20th Century Fox</studio>
+        <!--  from FilmAffinity  -->
+        <comments>The quintessential road comedy.</comments>
+    </movie>
+    <movie type="romantic" rating="PG-21" review="2" year="1997">
+        <title>Titanic</title>
+        <writer cod="10">James Cameron</writer>
+        <producer>Jon Landau</producer>
+        <director>James Cameron</director>
+        <actor>Leonado di Caprio</actor>
+        <actor>Katee Winslet</actor>
+        <studio>20th Century Fox</studio>
+        <comments>American epic romantic disaster film</comments>
+    </movie>
+    <movie type="comedy" rating="PG-21" review="5" year="1992">
+        <title>The Usual Suspects</title>
+        <writer cod="3">Christopher McQuarrie</writer>
+        <producer>Bryan Wood</producer>
+        <producer>Michael McDonnell</producer>
+        <director>Bryan Joel</director>
+        <director>mary coen</director>
+        <actor>Stephen Baldwin</actor>
+        <actor>Holly Coen</actor>
+        <actor>Gabriel Byrne</actor>
+        <actor>Benicio Del Toro</actor>
+        <actor>Chazz Palminteri</actor>
+        <actor>Kevin Pollak</actor>
+        <actor>Kevin Spacey</actor>
+        <studio>Warner</studio>
+        <comments>A crime mystery with incredibly intricate plot twists.</comments>
+    </movie>
+    <movie type="sci-fi" rating="PG-13" review="4" year="1992">
+        <title>The Abyss</title>
+        <writer cod="4">James Cameron</writer>
+        <producer>Gale Anne Hurd</producer>
+        <director>James Cameron</director>
+        <actor>Ed Harris</actor>
+        <actor>Holly Coen</actor>
+        <actor>Mary Elizabeth Mastrantonio</actor>
+        <studio>CBS Films</studio>
+        <comments>A very engaging underwater odyssey.</comments>
+    </movie>
+    <movie type="sci-fi" rating="PG-13" review="5" year="1996">
+        <title>Fargo</title>
+        <writer>Joel Coen</writer>
+        <producer>
+            <name>Ethan</name>
+            <surname>Coen</surname>
+            <license>
+                <american>14</american>
+            </license>
+        </producer>
+        <director>Joel Coen</director>
+        <director>Ethan Coen</director>
+        <actor>Frances McDormand</actor>
+        <actor>William H. Macy</actor>
+        <studio>CBS Films</studio>
+        <!--  from Wikipedia  -->
+        <comments>an American crime film, where a pregnant police chief investigates a series of homicides</comments>
+    </movie>
+    <movie type="comedy" rating="PG-21" review="3" year="2011">
+        <title>Scream4</title>
+        <writer cod="12"> Kevin Williamson</writer>
+        <producer>Bryan Paterson</producer>
+        <producer>Michael McDonnell</producer>
+        <director>Wes Craven</director>
+        <actor>David Arquette</actor>
+        <actor>Neve Campbell</actor>
+        <actor>Courteney Cox</actor>
+        <actor>Emma Roberts</actor>
+        <studio>Corvus</studio>
+        <comments>A slasher film and the fourth installment in the Scream film series</comments>
+    </movie>
+    <movie type="sci-fi" rating="PG-18" review="2" year="1979">
+        <title>CarAlien</title>
+        <writer>Dan O'Bannon</writer>
+        <producer>
+            <name>Ethan</name>
+            <surname>Coen</surname>
+            <license>
+                <american>164</american>
+                <european>abc-10</european>
+            </license>
+        </producer>
+        <director>Coen Smith</director>
+        <actor>Sigourney Weaver</actor>
+        <actor>Tom Skerrit</actor>
+        <actor>Emma Roberts</actor>
+        <studio>20th Century Fox</studio>
+        <!--  from Wikipedia  -->
+        <comments>A highly aggressive extraterrestrial creature that stalks and kills the crew of a spaceship</comments>
+    </movie>
+    <movie type="cartoon" rating="PG-13" review="2" year="2011">
+        <title>Cars2</title>
+        <writer>John Smith</writer>
+        <director>Ridley Scott</director>
+        <studio>Pixar</studio>
+    </movie>
+    <movie type="comedy" rating="PG-21" review="2" year="1995">
+        <title>Living Las Vegas</title>
+        <writer>Mike Figgis</writer>
+        <director>Mike Figgis</director>
+        <studio>
+            <name>United Artists</name>
+        </studio>
+        <actor>Nicolas Cage</actor>
+    </movie>
+    <movie type="history" rating="PG-31" review="2" year="1992">
+        <title>Stalin</title>
+        <writer>Paul Monash</writer>
+        <director>Ivan Passer</director>
+        <actor>Robert Duvall</actor>
+        <actor>Julia Ormond</actor>
+        <producer>Michael McDonnell</producer>
+    </movie>
+    <movie type="sci-fi" rating="PG-13" review="2" year="2017">
+        <title>The Shape of Water</title>
+        <writer>Guillermo del Toro</writer>
+        <writer>Vanessa Tayor</writer>
+        <director>Guillermo del Toro</director>
+        <actor>Sally Hawkins</actor>
+        <actor>Michael Shannon</actor>
+        <producer>Guillermo del Toro</producer>
+    </movie>
+</movies>

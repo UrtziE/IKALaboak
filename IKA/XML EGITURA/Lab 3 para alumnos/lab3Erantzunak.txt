@@ -1,0 +1,137 @@
+Gehitu dagozkion assertionak negozio-arau hauek egiaztatzeko (oharra: lehenik eta behin jarri zer baieztapen mota den: predikatua, if-then...):
+
+1.Enpresa batek ezin du 100.000 baino gehiago gastatu soldatetan. Eremua: "Company".
+    <xs:element name="Company">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Department" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:assert test="sum(co:Department/co:Employee/co:Salary)&lt;=100000"></xs:assert>
+        </xs:complexType>
+    </xs:element>
+    
+
+2.Enpresa batek ezin die 10 baino gutxiago ordaindu bere langileei. Eremua: "Company"
+  <xs:element name="Company">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Department" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <!-- 1.galdera -->
+            <xs:assert test="sum(co:Department/co:Employee/co:Salary)&lt;=100000"></xs:assert>
+            <!-- 2.galdera -->
+            <xs:assert test="every $langile in co:Department/co:Employee satisfies $langile/co:Salary > 10"></xs:assert>
+        </xs:complexType>
+    </xs:element>
+    
+3.Sail batek ezin du 20.000 baino gehiago gastatu soldatetan. Eremua: 'Departamentua'
+    <xs:element name="Department">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Employee" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="abbr" use="required" type="xs:NCName"/>
+            <xs:attribute name="name" use="required"/>
+            <!-- 3.galdera -->
+            <xs:assert test="sum(co:Employee/co:Salary)&lt;=20000"></xs:assert>
+        </xs:complexType>
+    </xs:element>
+4.Lanbide arteko gutxieneko soldata 5 da. Eremua: "Employee". Imajina ezazu beste elementu batzuk (<becario>, <funcionario>) ere <soldata> elementua dutela eta Lanbide arteko gutxieneko soldata guztiontzat berdina dela (<Employee>, <becario> edo <funcionario>). Zein izango zen orain Assert-aren eremua?
+    <xs:element name="Employee">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Name" type="xs:string"/>
+                <xs:element name="Salary" type="xs:integer"/>
+            </xs:sequence>
+            <xs:attribute name="id" use="required" type="xs:integer"/>
+            <xs:attribute name="manager_id" type="xs:integer"/>
+            <xs:assert test="co:Salary &gt;=5"></xs:assert>
+        </xs:complexType>
+    </xs:element>
+
+Anaiak badira, Company-n jarri beharko zen assert bat denak begiratzeko, bestela, semeak badira, employee-n jarri behar da behekoak begiratzeko.
+5.Sail batek ezin ditu hiru nagusi baino gehiago izan (hau da, langile bat nagusirik gabe)
+    <xs:element name="Department">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Employee" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="abbr" use="required" type="xs:NCName"/>
+            <xs:attribute name="name" use="required"/>
+            <!-- 3.galdera -->
+            <xs:assert test="sum(co:Employee/co:Salary)&lt;=20000"></xs:assert>
+            <!-- 5.galdera -->
+            <xs:assert test="count(co:Employee[not(@manager_id)]) &lt;= 3"/>
+        </xs:complexType>
+    </xs:element>
+6.Langile bat ezin da bere buruaren nagusia izan (IF... THEN). Langilea eta Nagusia hartzen dute parte. Horiek biltzen dituen elementua "Employee" da.
+    <xs:element name="Employee">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Name" type="xs:string"/>
+                <xs:element name="Salary" type="xs:integer"/>
+            </xs:sequence>
+            <xs:attribute name="id" use="required" type="xs:integer"/>
+            <xs:attribute name="manager_id" type="xs:integer"/>
+            <!-- 4.galdera -->
+            <xs:assert test="co:Salary &gt;=5"></xs:assert>
+            <!-- 6.galdera -->
+            <xs:assert test="if(@id and @manager_id) then @id!=@manager_id else true()"/>
+        </xs:complexType>
+    </xs:element>
+7.Nagusia izan ezik, Marketineko langileek 1000 baino gutxiago kobratzen dute (IF... THEN... EVERY SATISFIES). Langilea eta Nagusia hartzen dute parte. Horiek biltzen dituen elementua "Departamendua" da
+    <xs:element name="Department">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Employee" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="abbr" use="required" type="xs:NCName"/>
+            <xs:attribute name="name" use="required"/>
+            <!-- 3.galdera -->
+            <xs:assert test="sum(co:Employee/co:Salary)&lt;=20000"></xs:assert>
+            <!-- 5.galdera -->
+            <xs:assert test="count(co:Employee[not(@manager_id)]) &lt;= 3"/>
+            <!-- 7.galdera -->
+            <xs:assert test="if(@name= 'Marketing') then 
+                every $langile in co:Employee[@manager_id] satisfies $langile/co:Salary &lt; 1000
+                else true()"/>
+        </xs:complexType>
+    </xs:element>
+8.Sail bateko langileek sail honetako edozein zuzendarik baino gutxiago irabazten dute.
+    <xs:element name="Department">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Employee" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="abbr" use="required" type="xs:NCName"/>
+            <xs:attribute name="name" use="required"/>
+            <!-- 3.galdera -->
+            <xs:assert test="sum(co:Employee/co:Salary)&lt;=20000"></xs:assert>
+            <!-- 5.galdera -->
+            <xs:assert test="count(co:Employee[not(@manager_id)]) &lt;= 3"/>
+            <!-- 7.galdera -->
+            <xs:assert test="if(@name= 'Marketing') then 
+                every $langile in co:Employee[@manager_id] satisfies $langile/co:Salary &lt; 1000
+                else true()"/>
+            <!-- 8.galdera -->
+            <xs:assert test="max(co:Employee[@manager_id]/co:Salary)&lt;min(co:Employee[not(@manager_id)]/co:Salary)"/>
+        </xs:complexType>
+    </xs:element>
+9.Langile batek ezin du edozein sailetako edozein zuzendarik baino gehiago irabazi (EVERY ...SATISFIES ...EVERY SATISFIES). Enpresa osoko Langile eta Zuzendariek hartzen dute parte. Horiek biltzen dituen elementua "Company" da
+    <xs:element name="Company">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="co:Department" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <!-- 1.galdera -->
+            <xs:assert test="sum(co:Department/co:Employee/co:Salary)&lt;=100000"></xs:assert>
+            <!-- 2.galdera -->
+            <xs:assert test="every $langile in co:Department/co:Employee satisfies $langile/co:Salary > 10"></xs:assert>
+            <!-- 9.1 galdera -->
+            <xs:assert test="every $langile in co:Department/co:Employee[@manager_id] satisfies every 
+                $manager in co:Department/co:Employee[not(@manager_id)] satisfies
+                $langile/co:Salary &lt; $manager/co:Salary"/>
+            <!-- 9.2.galdera -->
+            <xs:assert test="max(co:Department/co:Employee[@manager_id]/co:Salary)&lt;min(co:Department/co:Employee[not(@manager_id)]/co:Salary)"/>
+        </xs:complexType>
+    </xs:element>

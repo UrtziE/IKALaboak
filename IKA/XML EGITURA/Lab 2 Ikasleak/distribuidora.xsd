@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:aca="http://www.academiaCine.org"
+    elementFormDefault="qualified"  
+    targetNamespace="http://www.academiaCine.org">
+    <xs:include schemaLocation="academiaCine.xsd"/>
+
+    <xs:element name="awards">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="MejorPelicula"/>
+                <xs:enumeration value="MejorGuionista"/>
+                <xs:enumeration value="MejorProductor"/>
+                <xs:enumeration value="MejorDirector"/>
+                <xs:enumeration value="MejorActor"/>
+            </xs:restriction>
+       
+            
+        </xs:simpleType>
+    </xs:element>
+    <xs:complexType name="movieAwardsT">
+        <xs:complexContent>
+            <xs:extension base="aca:movieT">
+                <xs:sequence>
+                    <xs:element ref="aca:awards" minOccurs="0" maxOccurs="unbounded"></xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+        
+    </xs:complexType>
+    <xs:complexType name="kasiCartoonT">
+        <xs:complexContent>
+            <xs:restriction base="aca:movieT">
+                <xs:sequence>
+                    <xs:element ref="aca:title"/>
+                    <xs:element ref="aca:still"/>
+                    <xs:element ref="aca:year"/>
+                    <xs:element ref="aca:producer"/>
+                    <xs:element ref="aca:director"/>
+                    <xs:element ref="aca:actor" minOccurs="0" maxOccurs="0"/>
+                </xs:sequence>
+            </xs:restriction>
+        </xs:complexContent>
+    </xs:complexType>
+    <xs:complexType name="cartoonT">
+        <xs:complexContent>
+            <xs:extension base="aca:kasiCartoonT">
+                <xs:sequence>
+                    <xs:element name="cartoonist" type="aca:personT" maxOccurs="unbounded"></xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+</xs:schema>

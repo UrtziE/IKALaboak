@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.academiaCine.org"
+    xmlns:ns="http://www.academiaCine.org"
+    elementFormDefault="qualified" attributeFormDefault="qualified"
+    targetNamespace="http://www.academiaCine.org"
+    xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" vc:minVersion="1.1">
+
+    <xs:element name="awards">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="MejorGuion"/>
+                <xs:enumeration value="MejorPelicula"/>
+                <xs:enumeration value="MejorDirector"/>
+                <xs:enumeration value="MejorActor"/>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <xs:element name="goyaNominatedMovies">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="movie" type="movieT" maxOccurs="unbounded"/>
+            </xs:sequence>
+
+
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="movieT">
+        <xs:sequence>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="still" type="xs:NCName"/>
+            <xs:element name="year" type="xs:integer"/>
+            <xs:element name="producer" type="producerT" minOccurs="1" maxOccurs="unbounded"/>
+            <xs:element name="director" type="personT" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="actor" type="personT" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element ref="awards" minOccurs="0"/>
+
+        </xs:sequence>
+        <!-- 1.galdera -->
+        <xs:assert test="count(ns:actor[ns:awards='MejorActor']) &lt;= 1"/>
+        <xs:assert test="count(ns:producer[ns:awards='MejorGuion']) &lt;= 1"/>
+        <xs:assert test="count(ns:director[ns:awards='MejorDirector']) &lt;= 1"/>
+        <xs:assert test="count(.[ns:awards='MejorPelicula']) &lt;= 1"/>
+        <!-- 2.galdera -->
+        <xs:assert test="every $aktore in ns:actor satisfies  
+            if($aktore/ns:awards) then
+            $aktore[ns:awards='MejorActor']
+            else
+            true()"/>
+        <xs:assert test="every $producer in ns:producer satisfies  
+            if($producer/ns:awards) then
+            $producer[ns:awards='MejorGuion']
+            else
+            true()"/>
+        <xs:assert test=" 
+            if(ns:awards) then
+           ns:awards='MejorPelicula'
+            else
+            true()"/>
+       
+
+    </xs:complexType>
+
+    <xs:complexType name="producerT">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element ref="awards" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="personT">
+        <xs:sequence>
+            <xs:element name="forename" type="xs:NCName"/>
+            <xs:element name="surname" type="xs:NCName"/>
+            <xs:element name="sex" type="xs:NCName"/>
+            <xs:element name="birthdate" minOccurs="0" type="xs:date"/>
+            <xs:element name="picture" type="xs:string"/>
+            <xs:element ref="awards" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+
+
+</xs:schema>
