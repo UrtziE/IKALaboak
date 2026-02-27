@@ -1,0 +1,19 @@
+@import url(layout.css);
+@import url(typography.css);
+@import url(color.css);
+
+span.title {
+      font-weight: bold;
+}
+
+ul.facts {
+      padding: 0;
+      list-style: none;
+}
+
+a img {
+      border-width: 0;
+      border-color: grey;
+}
+
+

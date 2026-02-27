@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<planets xmlns="http://www.planets.org">
+    <planet>
+        <name>Mercury</name>
+        <description>
+            Mercury, the planet closest to the Sun, has almost no atmosphere, and its dusty surface of craters resembles the Moon. 
+            The planet was named for the Roman god Mercury, a winged messenger, and it travels around the Sun faster than any other 
+            planet. Mercury is difficult to see from Earth in fact, the famous astronomer Nicolaus Copernicus, for all his years 
+            of research and observation, never once was able to see Mercury.
+        </description>
+        <image>images/mercury.jpg</image>
+        <size>Two-fifths the size of Earth in diameter; second smallest in the solar system</size>
+        <diameter>3,032.4 miles (4,880 km)</diameter>
+        <surface>Covered by a dusty layer of minerals (silicates), the surface is 
+            made up of plains, cliffs, and craters</surface>
+        <atmosphere>A thin mixture of helium (95%) and hydrogen</atmosphere>
+        <temperature>Mercury alternately bakes and freezes, depending on what side is lit by the Sun. The sunlit 
+             side can reach up to 950 degrees F (510 degrees C) and the dark side can drop as low as -346 degrees F (-210 degrees C)</temperature>
+        <rotation-around-axis>59 Earth days</rotation-around-axis>
+        <rotation-around-sun>88 Earth days</rotation-around-sun>
+        <your-weight>If you weigh 100 pounds on Earth, you would weigh 38 pounds on Mercury.</your-weight>
+        <distance-from-earth>57 million miles, at the closest point in its orbit</distance-from-earth>
+        <mean-distance-from-sun>36 million miles (57.9 million km)</mean-distance-from-sun>
+        <satellites>0</satellites>
+        <rings>0</rings>
+    </planet>
+    <planet>
+        <name>Venus</name>
+        <description>
+            Venus is often called Earth's twin because the two planets are close in size, but that's the 
+            only similarity. The thick clouds that cover Venus create a greenhouse effect that keeps it 
+            sizzling at 864 degrees F. Venus, named after the Roman goddess of love and beauty, is also known as 
+            the "morning star" and "evening star" since it is visible at these times to the unaided eye. 
+            Venus appears as a bright, white disk from Earth.
+        </description>
+        <image>images/venus.jpg</image>
+        <size>About 650 miles smaller in diameter than Earth</size>
+        <diameter>7,519 miles (12,100 km)</diameter>
+        <surface>A rocky, dusty, waterless expanse of mountains, canyons, and plains, with a 200-mile river of hardened lava</surface>
+        <atmosphere>Carbon dioxide (95%), nitrogen, sulfuric acid, and traces of other elements</atmosphere>
+        <temperature>Ranges from 55 degrees F (13 degrees C) to 396 degrees F (202 degrees C) at the surface</temperature>
+        <rotation-around-axis>243 Earth days</rotation-around-axis>
+        <rotation-around-sun>225 Earth days</rotation-around-sun>
+        <your-weight>If you weigh 100 pounds on Earth, you would weigh 88 pounds on Venus.</your-weight>
+        <distance-from-earth>At its closest, Venus is 26 million miles (41,840,000 km) away</distance-from-earth>
+        <mean-distance-from-sun>67.24 million miles (108.2 million km)</mean-distance-from-sun>
+        <satellites>0</satellites>
+        <rings>0</rings>
+    </planet>
+    <planet>
+        <name>Earth</name>
+        <description>
+            Earth is not perfectly round; it bulges at the equator and is flatter at the poles. From space the 
+            planet looks blue with white swirls, created by water and clouds. 
+        </description>
+        <image>images/earth.jpg</image>
+        <size>Four planets in our solar system are larger and four are smaller than Earth</size>
+        <diameter>7,926.2 miles (12,756 km)</diameter>
+        <surface>Earth is made up of water (70%), air, and solid ground. It appears to be the only planet with water</surface>
+        <atmosphere>Nitrogen (78%), oxygen (21%), other gases</atmosphere>
+        <temperature></temperature>
+        <rotation-around-axis>23 hours, 56 minutes, 4 seconds</rotation-around-axis>
+        <rotation-around-sun>365.2 days</rotation-around-sun>
+        <your-weight></your-weight>
+        <distance-from-earth></distance-from-earth>
+        <mean-distance-from-sun>92.9 million miles (149.6 million km)</mean-distance-from-sun>
+        <satellites>1</satellites>
+        <rings>0</rings>
+    </planet>
+    <planet>
+        <name>Mars</name>
+        <description>
+            Because of its blood-red color (which comes from iron-rich dust), this planet was named for Mars, 
+            the Roman god of war. Mars is the fourth planet from the Sun, situated between Earth and Jupiter. 
+            Three-quarters red, Mars also has dark blotches on it and white areas at the poles-these are white polar ice caps. 
+        </description>
+        <image>images/mars.jpg</image>
+        <size>About one-half the size of Earth in diameter</size>
+        <diameter>4,194 miles (6,794 km)</diameter>
+        <surface>Canyons, dunes, volcanoes, and polar caps of water ice and carbon dioxide ice</surface>
+        <atmosphere>carbon dioxide (95%)</atmosphere>
+        <temperature>as low as -305 degrees F (-187 degrees C)</temperature>
+        <rotation-around-axis>24 Earth hours, 37 minutes, 23 seconds</rotation-around-axis>
+        <rotation-around-sun>687 Earth days</rotation-around-sun>
+        <your-weight>If you weigh 100 pounds on Earth, you would weigh 38 pounds on Mars.</your-weight>
+        <distance-from-earth>35 million miles (56 million km) at the closest point in its orbit</distance-from-earth>
+        <mean-distance-from-sun>141.71 million miles (227.9 million km)</mean-distance-from-sun>
+        <satellites>2</satellites>
+        <rings>0</rings>
+    </planet>
+    <planet>
+        <name>Jupiter</name>
+        <description>
+            Jupiter, the largest planet in our solar system, was named for the most important Roman god because 
+            of its size. About 1,300 Earths would fit into it. Viewed through a large telescope, Jupiter is 
+            tunningly colorful-it is a disk covered with bands of blue, brown, pink, red, orange, and yellow. 
+            Its most distinguishing feature is "the Great Red Spot," an intense windstorm larger in size than 
+            Earth, which has continued for centuries without any signs of dying down. 
+        </description>
+        <image>images/jupiter.jpg</image>
+        <size>11 times the diameter of Earth</size>
+        <diameter>88,736 miles (142,800 km)</diameter>
+        <surface>A hot ball of gas and liquid</surface>
+        <atmosphere>Whirling clouds of colored dust, hydrogen, helium, methane, water, and ammonia. The Great Red Spot 
+            is an intense windstorm larger than Earth.</atmosphere>
+        <temperature>-234 degrees F (-148 degrees C) average</temperature>
+        <rotation-around-axis>9 hours and 55 minutes</rotation-around-axis>
+        <rotation-around-sun>12 Earth years</rotation-around-sun>
+        <your-weight>If you weigh 100 pounds on Earth, you would weigh 265 pounds on Jupiter.</your-weight>
+        <distance-from-earth>At its closest, 370 million miles (591 million km)</distance-from-earth>
+        <mean-distance-from-sun>483.88 million miles (778.3 million km)</mean-distance-from-sun>
+        <satellites>63</satellites>
+        <rings>4</rings>
+    </planet>
+    <planet>
+        <name>Saturn</name>
+        <description>
+            Saturn, the second-largest planet, has majestic rings surrounding it. Named for the Roman god of 
+            farming, Saturn was the farthest planet known by the ancients. Saturn's seven rings are flat and 
+            lie inside one another. They are made of billions of ice particles. 
+        </description>
+        <image>images/saturn.jpg</image>
+        <size>About 10 times larger than Earth in diameter</size>
+        <diameter>74,978 miles (120,660 km)</diameter>
+        <surface>Liquid and gas</surface>
+        <atmosphere>Hydrogen and helium</atmosphere>
+        <temperature>-288 degrees F (-178 degrees C)</temperature>
+        <rotation-around-axis>10 hours, 40 min, 24 sec</rotation-around-axis>
+        <rotation-around-sun>29 1/2 Earth years</rotation-around-sun>
+        <your-weight>If you weigh 100 pounds on Earth, you would weigh 107 pounds on Saturn.</your-weight>
+        <distance-from-earth>744 million miles at the closest point</distance-from-earth>
+        <mean-distance-from-sun>887.14 million miles (1,427 million km)</mean-distance-from-sun>
+        <satellites>31</satellites>
+        <rings>1,000?</rings>
+    </planet>
+    <planet>
+        <name>Uranus</name>
+        <description>
+            Uranus is a greenish-blue planet, twice as far from the Sun as its neighbor Saturn. Uranus 
+            wasn't discovered until 1781. Its discoveror, William Herschel, named it Georgium Sidus (the Georgian star) 
+            after the English king, George III. Later its name was changed to Uranus, after an ancient Greek sky god, 
+            since all the other planets had been named after Roman and Greek gods.
+        </description>
+        <image>images/uranus.jpg</image>
+        <size>4 times larger than Earth in diameter</size>
+        <diameter>32,193 miles (51,810 km)</diameter>
+        <surface>Little is known</surface>
+        <atmosphere>Hydrogen, helium, and methane</atmosphere>
+        <temperature>uniform temperature of -353 degrees F (-214 degrees C)</temperature>
+        <rotation-around-axis>17 hours</rotation-around-axis>
+        <rotation-around-sun>30,685 days or 84 Earth years</rotation-around-sun>
+        <your-weight>Not known</your-weight>
+        <distance-from-earth>At the closest point, 1,607,000,000 miles</distance-from-earth>
+        <mean-distance-from-sun>1,783.98 million miles (2,870 million km)</mean-distance-from-sun>
+        <satellites>27</satellites>
+        <rings>11</rings>
+    </planet>
+    <planet>
+        <name>Neptune</name>
+        <description>
+            Neptune, named for an ancient Roman sea god, is a stormy blue planet about 30 times farther from the 
+            Sun than Earth. Neptune was discovered when astronomers realized that something was exerting a gravitational 
+            pull on Uranus, and that it was possible that an unknown planet might be responsible. Through mathematical 
+            calculations, astronomers determined there was indeed an undiscovered planet out in space-a year before it 
+            was actually seen for the first time through a telescope (in 1846).
+        </description>
+        <image>images/neptune.jpg</image>
+        <size>Almost 4 times the size of Earth in diameter</size>
+        <diameter>30,775 miles (49,528 km)</diameter>
+        <surface>A liquid layer covered with thick clouds and with constant, raging storms</surface>
+        <atmosphere>Hydrogen, helium, methane, and ammonia</atmosphere>
+        <temperature>-353 degrees F (-214 degrees C)</temperature>
+        <rotation-around-axis>16 hours and 7 minutes</rotation-around-axis>
+        <rotation-around-sun>165 Earth years</rotation-around-sun>
+        <your-weight>Not known</your-weight>
+        <distance-from-earth>2,680,000,000 miles at closest point</distance-from-earth>
+        <mean-distance-from-sun>2,796.46 million miles (4,497 million km)</mean-distance-from-sun>
+        <satellites>13</satellites>
+        <rings>4</rings>
+    </planet>
+    <planet>
+        <name>Pluto</name>
+        <description>
+            Pluto, named after the Roman and Greek god of the underworld, is the coldest, smallest, and 
+            outermost planet in our solar system. Pluto and its moon, Charon, are called "double planets" because 
+            Charon is so large it seems less of a moon than another planet. Pluto was predicted to exist in 1905 and 
+            discovered in 1930. It is the only planet that has not yet been studied closely by a space probe.<br /><br /> 
+            
+            During each revolution around the sun, Pluto passes inside Neptune's orbit for 20 years, making Neptune 
+            the outermost planet for that time. Pluto passed inside Neptune's orbit in 1979 and remained there until 1999.
+        </description>
+        <image>images/pluto.jpg</image>
+        <size>Less than one-fifth the size of Earth in diameter</size>
+        <diameter>1,423 miles? (2,290 km?)</diameter>
+        <surface>A giant snowball of methane and water mixed with rock</surface>
+        <atmosphere>Methane</atmosphere>
+        <temperature>between -369 degrees  and -387 degrees F (-223 degrees  and -233 degrees C)</temperature>
+        <rotation-around-axis>6 days, 9 hours, 18 minutes</rotation-around-axis>
+        <rotation-around-sun>248 Earth years</rotation-around-sun>
+        <your-weight>Not known</your-weight>
+        <distance-from-earth>At the closest point, 2.67 billion miles</distance-from-earth>
+        <mean-distance-from-sun>3,666 million miles (5,900 million km)</mean-distance-from-sun>
+        <satellites>1</satellites>
+        <rings>?</rings>
+    </planet>
+</planets>

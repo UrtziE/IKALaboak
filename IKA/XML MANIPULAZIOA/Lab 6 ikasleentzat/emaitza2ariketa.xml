@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bib>
+   <book-pair>
+      <author>
+         <last>Raquel</last>
+         <first>Aguirre</first>
+      </author>
+      <author>
+         <last>Stevens</last>
+         <first>W.</first>
+      </author>
+      <title>TCP/IP Illustrated</title>
+      <title>Segundo Libro </title>
+   </book-pair>
+   <book-pair>
+      <author>
+         <last>Stevens</last>
+         <first>W.</first>
+      </author>
+      <title>Advanced Programming in the Unix environment</title>
+      <title>Segundo Libro II</title>
+   </book-pair>
+</bib>

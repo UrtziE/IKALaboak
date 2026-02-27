@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    targetNamespace="http://www.soloPlaneta.org" xmlns:ns1="http://www.soloPlaneta.org">
+
+    <xs:element name="miPlaneta" type="ns1:miPlanetaT"/>
+
+    <xs:complexType name="miPlanetaT">
+        <xs:sequence>
+            <xs:element name="nombre" type="xs:string"/>
+            <xs:element name="tamanio" type="xs:string"/>
+            <xs:element name="diametro" type="xs:string"/>
+            <xs:element name="imagen" type="xs:string"/>
+            <xs:any minOccurs="0" maxOccurs="2" processContents="strict"/>
+            
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

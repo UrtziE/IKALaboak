@@ -1,0 +1,16 @@
+import schema namespace p = "http://www.planets.org" at "planets.xsd";
+
+import schema namespace sp = "http://www.soloPlaneta.org" at "soloPlaneta.xsd";
+
+declare default element namespace "http://www.soloPlaneta.org";
+
+let $sarrera:=validate strict{doc("planets.xml")}
+let $planeta:= $sarrera/p:planets/p:planet[1]
+return 
+validate strict{ 
+<miPlaneta>
+ <nombre>{ data($planeta/p:name) }</nombre>
+        <tamanio>{ data($planeta/p:size) }</tamanio>
+        <diametro>{ data($planeta/p:diameter) }</diametro>
+        <imagen>{ data($planeta/p:image) }</imagen>
+</miPlaneta>}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:bib="http://www.bibliography.org"
+  targetNamespace="http://www.bibliography.org" elementFormDefault="qualified">
+  <xs:element name="bib">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="bib:book"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="book" type="bib:bookT"/>
+  <xs:complexType name="bookT">
+    <xs:sequence>
+      <xs:element ref="bib:title"/>
+      <xs:element maxOccurs="unbounded" ref="bib:author"/>
+      <xs:element minOccurs="0" ref="bib:editor"/>
+      <xs:element ref="bib:publisher"/>
+      <xs:element ref="bib:price"/>
+    </xs:sequence>
+    <xs:attribute name="year" use="required" type="xs:integer"/>
+  </xs:complexType>
+  
+  <xs:element name="title" >
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:maxLength value="30"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="author" type="bib:personT"/>
+  <xs:element name="editor" type="bib:personT"/>
+  <xs:element name="publisher" type="xs:NCName"/>
+  <xs:element name="price" type="xs:decimal"/>
+  <xs:element name="last" type="xs:NCName"/>
+  <xs:element name="first" type="xs:NCName"/>
+  
+  
+  <xs:complexType name="personT">
+    <xs:sequence>
+      <xs:element ref="bib:last"/>
+      <xs:element ref="bib:first"/>
+    </xs:sequence>
+  </xs:complexType>
+ 
+</xs:schema>

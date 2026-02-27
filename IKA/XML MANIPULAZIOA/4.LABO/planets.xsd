@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.planets.org" xmlns:ns1="http://www.planets.org">
+  <xs:element name="planets">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="ns1:planet"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="planet" type="ns1:planetT"/>
+    
+  <xs:complexType name="planetT">
+      <xs:sequence>
+        <xs:element ref="ns1:name"/>
+        <xs:element ref="ns1:description"/>
+        <xs:element ref="ns1:image"/>
+        <xs:element ref="ns1:size"/>
+        <xs:element ref="ns1:diameter"/>
+        <xs:element ref="ns1:surface"/>
+        <xs:element ref="ns1:atmosphere"/>
+        <xs:element ref="ns1:temperature"/>
+        <xs:element ref="ns1:rotation-around-axis"/>
+        <xs:element ref="ns1:rotation-around-sun"/>
+        <xs:element ref="ns1:your-weight"/>
+        <xs:element ref="ns1:distance-from-earth"/>
+        <xs:element ref="ns1:mean-distance-from-sun"/>
+        <xs:element ref="ns1:satellites"/>
+        <xs:element ref="ns1:rings"/>
+      </xs:sequence>
+    </xs:complexType>
+  <xs:element name="name" type="xs:NCName"/>
+  <xs:element name="description">
+    <xs:complexType mixed="true">
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="ns1:br"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="br">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="size" type="xs:string"/>
+  <xs:element name="diameter" type="xs:string"/>
+  <xs:element name="surface" type="xs:string"/>
+  <xs:element name="atmosphere" type="xs:string"/>
+  <xs:element name="temperature" type="xs:string"/>
+  <xs:element name="rotation-around-axis" type="xs:string"/>
+  <xs:element name="rotation-around-sun" type="xs:string"/>
+  <xs:element name="your-weight" type="xs:string"/>
+  <xs:element name="distance-from-earth" type="xs:string"/>
+  <xs:element name="mean-distance-from-sun" type="xs:string"/>
+  <xs:element name="satellites" type="xs:integer"/>
+  <xs:element name="rings" type="xs:string"/>
+  <xs:element name="image" type="ns1:imageT"/>
+  <xs:simpleType name="imageT">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="30"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

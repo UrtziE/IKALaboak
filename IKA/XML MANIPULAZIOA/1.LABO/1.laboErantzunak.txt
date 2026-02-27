@@ -1,0 +1,343 @@
+1. Liburu bakoitzeko, bere prezioa eta urtea atributu gisa. Hemen emaitza aurki dezakezu. Adibidearen irteera:
+
+      <bib>
+         <book price="65.95" year="1994"/>
+         <book price="65.95" year="1992"/>
+         <book price="39.95" year="2000"/>
+         <book price="129.95" year="1999"/>
+      </bib>
+
+<bib>
+{
+for $lib in doc("Liburutegi.xml")/bib/book
+return
+
+<book price="{$lib/price}" year="{$lib/@year}"/>
+
+}
+</bib>
+
+ 
+
+2. Liburu bakoitzeko, bere izenburua eta egileen zerrenda string bakar gisa (hutsuneak kenduz). Erabili normalize-space() eta data() funtzioak. Irteera adibidea:
+
+<bib>
+    <libro titulo="TCP/IP Illustrated">
+        <co-autores>Stevens W., Raquel Aguirre,</co-autores>
+    </libro>
+    <libro titulo="Advanced Programming in the Unix environment">
+        <co-autores>Stevens W.,</co-autores>
+    </libro>
+    <libro titulo="Data on the Web">
+        <co-autores>Abiteboul Serge, Buneman Peter, Suciu Dan,</co-autores>
+    </libro>
+    <libro titulo="The Economics of Technology and Content for Digital TV">
+        <co-autores>Suciu Dan,</co-autores>
+    </libro>
+</bib>
+
+ <bib>
+{
+for $lib in doc("Liburutegi.xml")/bib/book
+return
+<book title= "{$lib/title}"> 
+<co-producer>{ string-join(
+            for $author in $lib/author
+            return normalize-space(data($author)), 
+            ", "
+          )
+}</co-producer>
+</book>
+
+
+}
+</bib>
+
+3. Editore bakoitzarentzat, argitaratutako liburuen izenburuak. Irteera adibidea:
+
+<publishers>
+         <publisher name="Addison-Wesley">
+            <title>TCP/IP Illustrated</title>
+            <title>Advanced Programming in the Unix environment</title>
+         </publisher>
+         <publisher name="Morgan_Kaufmann_Publishers">
+            <title>Data on the Web</title>
+            <title>The Economics of Technology and Content for Digital TV</title>
+         </publisher>
+      </publishers>
+
+<publishers>
+{
+for $publisher in distinct-values(doc("Liburutegi.xml")/bib/book/publisher)
+
+return
+<publisher name= "{$publisher}"> 
+{
+for $book in doc("Liburutegi.xml")/bib/book
+where $book/publisher=$publisher
+return
+$book/title
+          
+}
+</publisher>
+
+
+}
+</publishers>
+
+
+ 
+
+4. egile bakoitzarentzat, bere egilekideak; hau da, elkarrekin liburuak idatzi dituen beste egile horiek. Oharra: distinct-values funtzioak elementuaren edukia string batean trinkotzen du. Emaitza string bat da, ez XML. Irteera adibidea:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<co-authors>
+   <author name="Stevens W.">
+      <co-authors>
+         <author>
+            <last>Raquel</last>
+            <first>Aguirre</first>
+        </author>
+      </co-authors>
+   </author>
+   <author name="Raquel Aguirre">
+      <co-authors>
+         <author>
+            <last>Stevens</last>
+            <first>W.</first>
+        </author>
+      </co-authors>
+   </author>
+   <author name="Abiteboul Serge">
+      <co-authors>
+         <author>
+            <last>Buneman</last>
+            <first>Peter</first>
+        </author>
+         <author>
+            <last>Suciu</last>
+            <first>Dan</first>
+        </author>
+      </co-authors>
+   </author>
+   <author name="Buneman Peter">
+      <co-authors>
+         <author>
+            <last>Abiteboul</last>
+            <first>Serge</first>
+        </author>
+         <author>
+            <last>Suciu</last>
+            <first>Dan</first>
+        </author>
+      </co-authors>
+   </author>
+   <author name="Suciu Dan">
+      <co-authors>
+         <author>
+            <last>Abiteboul</last>
+            <first>Serge</first>
+        </author>
+         <author>
+            <last>Buneman</last>
+            <first>Peter</first>
+        </author>
+      </co-authors>
+   </author>
+</co-authors>
+
+ 
+1---
+let $book := doc("Liburutegi.xml")/bib/book
+
+let $author :=distinct-values($book/author/concat(last," ",first))
+
+for $a in $author
+
+return 
+
+<author name="{$a}">
+<co-authors>
+{
+for $ba in $book[author/concat(last," ",first)=$a]/author
+where $ba/concat(last," ",first)!=$a
+
+return 
+<author>
+<last>{data($ba/last)}</last>
+<first>{data($ba/first)}</first>
+</author>
+}
+
+</co-authors>
+
+</author>
+
+2----
+
+let $book := doc("Liburutegi.xml")/bib/book
+
+let $author :=distinct-values($book/author)
+
+for $a in $author
+
+return 
+
+<author name="{normalize-space(data($a))}">
+<co-authors>
+{
+for $ba in $book[author=$a]/author
+where $ba!=$a
+
+return 
+<author>
+<last>{data($ba/last)}</last>
+<first>{data($ba/first)}</first>
+</author>
+}
+
+</co-authors>
+
+</author>
+3---------
+let $book := doc("Liburutegi.xml")/bib/book
+
+for $a in distinct-values($book/author)
+
+return 
+
+<author name="{normalize-space(data($a))}">
+<co-authors>
+{
+for $ba in $book[author=$a]/author
+where $ba!=$a
+
+return 
+<author>
+<last>{data($ba/last)}</last>
+<first>{data($ba/first)}</first>
+</author>
+}
+
+</co-authors>
+
+</author>
+5. Argitaletxeak etiketa bihurtzea, non edukia argitaletxe horrek argitaratutako liburuak izango diren. 'Element' eta 'Attribute' funtzioak erabi. Irteera adibidea:
+
+<publishers>
+         <Addison-Wesley total="2">
+            <title>TCP/IP Illustrated</title>
+            <title>Advanced Programming in the Unix environment</title>
+         </Addison-Wesley>
+         <Morgan_Kaufmann_Publishers total="2">
+            <title>Data on the Web</title>
+            <title>The Economics of Technology and Content for Digital TV</title>
+         </Morgan_Kaufmann_Publishers>
+
+</publishers>
+
+ <publishers>
+{
+let $bib := doc("Liburutegi.xml")/bib
+for $publisher in distinct-values($bib/book/publisher)
+
+return
+
+element {data($publisher)}{
+attribute total{count($bib/book[publisher=$publisher])},
+for $book in $bib/book[publisher=$publisher]
+return
+element title{data($book/title)}
+}
+}
+</publishers>
+
+6. Gehitu aurreko emaitzari namespace-ak eta iruzkinak hurrengo adibidearen arabera. 'namespace' eta 'comment' funtzioak erabili.
+
+<publishers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bib="http://www.bibliography.com"
+                  xsi:schemalocation="http://www.bibliography.com bibliography.xsd">
+
+         <!--un comentario de la editorial Addison-Wesley-->
+         <Addison-Wesley Add="2">
+            <title>TCP/IP Illustrated</title>
+            <title>Advanced Programming in the Unix environment</title>
+         </Addison-Wesley>
+
+
+         <!--un comentario de la editorial Morgan_Kaufmann_Publishers-->
+         <Morgan_Kaufmann_Publishers Mor="2">
+            <title>Data on the Web</title>
+            <title>The Economics of Technology and Content for Digital TV</title>
+         </Morgan_Kaufmann_Publishers>
+      </publishers>
+
+element publishers{
+ namespace xsi {"http://www.w3.org/2001/XMLSchema-instance"},
+  namespace bib {"http://www.bibliography.com"},
+  attribute {"xsi:schemalocation"} 
+            {"http://www.bibliography.com bibliography.xsd"},
+
+let $bib := doc("Liburutegi.xml")/bib
+for $publisher in distinct-values($bib/book/publisher)
+
+return
+(
+comment { concat("un comentario de la editorial ", $publisher) },
+element {data($publisher)}{
+attribute total{count($bib/book[publisher=$publisher])},
+for $book in $bib/book[publisher=$publisher]
+return
+element title{data($book/title)}
+}
+)
+
+
+}
+
+
+7. AUSARTAK BAKARRIK. Lortu liburu bikoteak izenburu ezberdinekin baina egile berdinekin (egileak beste ordena batean ager daitezke baina berdinak izan behar dute)
+
+<bib>
+   <book-pair>
+      <authors>
+            Raquel
+            Aguirre
+        
+            Stevens
+            W.
+        </authors>
+      <title>TCP/IP Illustrated</title>
+      <title>Segundo Libro </title>
+   </book-pair>
+   <book-pair>
+      <authors>
+            Stevens
+            W.
+        </authors>
+      <title>Advanced Programming in the Unix environment</title>
+      <title>Segundo Libro II</title>
+   </book-pair>
+</bib>
+
+<bib>
+{
+  let $books := doc("Liburutegi.xml")/bib/book
+  for $liburu1  in $books
+  for $liburu2 in $books
+
+  where $liburu1 << $liburu2
+    and count($liburu1/author) = count($liburu2/author)
+ 
+    and (every $a1 in $liburu1/author satisfies 
+         some $a2 in $liburu2/author satisfies ($a1/last = $a2/last and $a1/first = $a2/first))
+  return
+    <book-pair>
+      <authors>
+        { $liburu1/author }
+      </authors>
+      <title>{ data($liburu1/title) }</title>
+      <title>{ data($liburu2/title) }</title>
+    </book-pair>
+}
+</bib>

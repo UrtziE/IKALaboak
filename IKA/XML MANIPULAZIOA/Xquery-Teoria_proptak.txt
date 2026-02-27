@@ -1,0 +1,234 @@
+Oinarrizko kontzeptuak eta sarrera
+
+1. Zer da XQuery, eta zertan desberdintzen da SQL-tik? Eman adibideak konparatzeko.
+
+Xquery da hizkounza funtzional bat, non query bakoitza expresio batekin errepresentatuta dagoen. Irakurgarria izateko diseinatua. XML datuak kontsultatu ta prozeatzeko.
+
+SQL--> Datu baseetarako iseinatuta, taula, errenkada eta zutabeekin lan egiteko prestatuta(eredu erlazionala). Taula edo errenkada/zutabe bat itzuli.
+Adibidea:SELECT izena 
+FROM Langileak 
+WHERE adina > 30;
+
+XQuery--> XML-rekin lan egiteko prestatuta,(Datu-egitura hierarkikoekin lan egin.)Beste XML bat, testu edo balio atomikoak itzuli ditzake.
+Adibidea:
+for $x in doc("langileak.xml")/langileak/langilea
+where $x/adina > 30
+return $x/izena
+
+2. Azaldu XQuery adierazpenen sarrera (inpout) eta irteera (output) motak. Adibide praktiko bat eman dezakezu?
+-Normalean sarrera XML dokumentu edo XML datu-base bat izaten da.
+-Irteera: Xquery adierazpen baten emaitza sekuentzia bat:
+		1.XML elementu edo nodo berri bat
+		2. Balio atomiko bat(znbaki,string,boolean)
+		3.Ezer 
+3. Zeintzuk dira XQuery eta XSLTren arteko desberdintasun nagusiak? Adibide batekin ilustratu.
+
+-XQuery:Kontsultarako erabili, XML dokumentu handi batetik informazio zehatza ateratzeko. SQL-ren antzekoa FLWR egitura erabili.
+
+- XSLT(eraldaketa): XML dokumentu bat veste formatu batera eraldatzeko diseinatuta.
+
+Adibide batekin ilustratuta:
+Sareko denda baten XML katalogoa baduzu:
+
+XQuery erabiliko zenuke bilaketa hau egiteko: "Eman 20€ baino gutxiago balio duten liburu guztien izenburuak".
+
+XSLT erabiliko zenuke ekintza hau egiteko: "Hartu katalogo osoa eta bihurtu webgune baten diseinura egokitzen den HTML taula bisual batean"
+
+4. Nola egiten du XQueryren izaera funtzionalak XML datuekin lan egiteko egokia? Eman erabilera kasu bat.
+5. Zeintzuk dira Xquery-k baimentzen dituen ekintzak?
+- Select egitea atributu eta elementuenak.
+- Join egitea veste dokumentutako elementu eta atributueak.
+- Emaitzari atributu eta erresultadu berriak gehitzea.
+- Datuak modifikatzea
+- Datu berriak kalkulatzea.
+- Emaitza ordenatzea
+
+Sintaxia eta egitura
+
+6. Zein da XQuery programa baten egitura? Prologoaren eta expresioen eginkizunak azaldu.
+7. Sor al dezakezu XML dokumentu bateko liburu guztien izenburuak ateratzen dituen XQuery programa soil bat?
+8. Definitu eta frogatu `element()`, `attribute()` eta `comment` bezalako konstruktore esplizituen erabilera.
+9. Idatzi XML dokumentu bati atributu berri bat gehitzen dion XQuery zati bat.
+10. Nola deklaratzen dira izen-espazioak (namespaces) XQuery programa baten prologoan? Eman adibide bat.
+
+
+FLWR adierazpenak
+
+11. Zer esan nahi du FLWR XQuery-n, eta nola funtzionatzen du? Eman kontsulta adibide bat.
+12. Idatzi XQuery programa bat FLWR erabiliz, urte jakin baten ondoren argitaratutako liburuak eskuratzeko.
+13. Zertan desberdintzen da `LET` klausula FLWRn `FOR`-etik? Eman adibideak.
+14. Erakutsi `WHERE` klausula nola erabili XML nodoak baldintzen arabera iragazteko.
+15. Erakutsi {}-ren garrantzia Xquery-n. Erakutsi adibide zuzen bat eta beste adibide oker bat {} erabiliz.
+16. Azal iezadazu "$x for E-n [whereP] retunr C" adierazpena adibideak emanez.
+17. Zenbat iterazio izango luke esamolde honek? 
+
+"<results>
+  {
+    for $b in doc("/XQuery/bib.xml")/bib/book,
+     for $t  in $b/title,
+   for  $a in $b/author
+    return
+        <result>
+            { $t }    
+          { $a }
+        </result>
+  }
+</results>
+"
+18. Azal iezadazu "let $x in E [where P] return C" adierazpena adibideak emanez.
+19. Erakuts iezadazu "for $x in E [where P] return C" and "let $x in E [where P] return C" arteko ezberdintasunak.
+20. Erakutsi `ORDER BY` klausulak XQuery adierazpen batean nola funtzionatzen duen. Zein da defektuzko bere balioa?
+
+21. Azal iezadazu nola sartu baldintzak FOR-en. Emaizkidazu adibideak.
+22. Azal iezadazu nola sartu baldintzak WHERE-en. Emaizkidazu adibideak.
+23. Azal iezadazu nola sartu baldintzak RETURN-en. Emaizkidazu adibideak.
+24. Erakuts iezadazu zein den FOR, WHERE and RETURN baldintzen arteko ezberdintasuna. Emaidazu hiru kasuetan emaitza berdina duten adibide bat.
+25. Erakuts iezadazu hauen arteko ezberdintasunak
+
+XPath + function
+//product[substring($prodName, 1, 5) =“tarari” ]
+
+“let” + function
+let $name := substring($prodName, 1, 5)
+
+constructor + function
+<name>{substring($prodName, 1, 5)} </name>
+
+26. Zer egiten du kode honek? Erakutsi emaitza eta azalpena
+
+declare variable $text := "Hello, World!";
+
+return
+<result>
+{
+    for $i in 1 to string-length($text) return
+        <substring>
+             {$i}: 
+             {substring($text, $i)}
+       </ substring >
+}
+</result>
+
+---
+
+ 
+
+
+27. Mesedez, emaidazu emaitza hau lortzeko Xquery-a "Gutxienez egile bat duen liburu bakoitzeko, lortu izenburua, lehenengo bi egileak eta hutsik dagoen <et-al/> elementu bat egile gehiago badaude XML horretatik" eta azaldu iezadazu soluzioa.
+ <bib>
+    <book year="2000">
+        <title>Data on the Web</title>
+        <author>
+            <last>Abiteboul</last>
+            <first>Serge</first>
+        </author>
+        <author>
+            <last>Buneman</last>
+            <first>Peter</first>
+        </author>
+    </book>
+</bib>
+
+28. Azal iezadazu zergatik den hurrengo Xquery-a honako esaldian eskatzen dena berreskuratzeko irtenbidea: "Bibliography.xml-ko liburu bakoitzeko, izenburua, prezioa eta prezioa bn.xml-n txikiagoa bada"
+<prices>{
+  for $a in  doc("bibliography.xml")//book
+  return
+     <book>
+               { $a/title, $a/price }
+         { for $b  doc("bn.xml")//book[$a/@isbn = @isbn ]
+         where $b/price < $a/price
+         return $b/price }
+     </book>
+}</prices>
+
+29.Azal iezadazu zergatik den hurrengo Xquery-a esaldi honetan eskatzen denaren berreskurapenerako irtenbidea: "Jatorrizko dokumentuan, liburu bakoitzeko, bere egileak. Orain alderantziz interesatzen zaigu, egile bakoitzari, bere liburuak". Azal iezadazu ere zer egiten duen distinct-values() funtzioak.
+<result>{
+let $bibliography := doc("bibliography.xml") 
+for $a in distinct-values($bibliography//author)
+return
+       <author>{
+             {$a}
+             {for $t in $bibliography//book[author=$a]/title
+             return $t }
+       }</author>
+}</result>
+
+30. Azal iezadazu hau lortu nahi badut "Bn.xml eta amazon.xml-n aurkitutako liburu bakoitzeko ...
+ …. zerrendatu liburuaren izenburua eta bere prezioa bi fitxategietan" emaitza hau dela
+<books-with-prices>
+  {
+    FOR $b IN document("bn.xml")//book,
+            $a IN document("amazon.xml")//entry
+    WHERE $b/title = $a/title
+    RETURN
+        <book>
+            { $b/title}
+            <price-amazon>{ $a/price }</price-amazon>
+            <price-bn>{ $b/price }</price-bn>
+        </book>
+  } 
+</books-with-prices>
+
+ 
+
+31.Azal iezadazu hau lortu nahi badut "amazon.xml-n aurkitutako liburu bakoitzeko...
+ …. zerrendatu liburuaren izenburua eta bere prezioa bi fitxategietan" emaitza hau dela
+
+  <books-with-prices>
+  { for  $a in document(‘amazon.xml’)/book
+   return 
+<book>
+        {$a/title}
+ 
+  <price-amazon>{$a/price}</price-amazon>
+ 
+      {  for $b in document(‘bn.xml’)/book
+    where $b/isbn=$a/isbn 
+             
+    return <price-bn>{$b/price}</price-bn>
+    }  
+ 
+      </book> }
+ </books-with prices>
+32. Azal iezadazu hau lortu nahi badut "Bn.xml eta amazon.xml-n aurkitutako liburu bakoitzeko, ..." emaitza hau dela
+
+let $allISBNs:=   distinct-values (
+                             document(‘amazon.xml’)/book/isbn  
+                      union document(‘bn.xml’)/book/isbn ))
+return
+ <books-with-prices>
+     {for  $isbn in $allISBNs
+      return 
+<book> 
+          { for $a in document(‘amazon.xml’)/book[isbn=$isbn]
+          return  
+              <price-amazon>{$b/price}</price-amazon>
+          } 
+              
+          { for $b in document(“bn.xml”)/book [isbn=$isbn]
+    return  
+<price-bn>{$b/price}</price-bn>                       
+          }
+        </book>
+     }
+ </books-with prices>
+
+Prologoa
+
+33 Nola deklara ditzaket izen-espazio (namespace) desberdinak XQuery-n? Eman adibide batzuk
+34. Erabili al dezaket Xquery HTMLn? Emaidazu adibide bat
+35. XQuery-rekin sortutako XML eskema dokumentuak erabiliz balioztatu al ditzakegu? Nola gauzatzen da hau?
+36. Zein da XQuery-n XML eskemen baliozkotze "strict" eta "lax"ren arteko ezberdintasuna?
+
+ 
+
+Funtzioak
+
+37. Posible al da XQuery-n funtzioa sortzea? Nola sor ditzaket funtzioak?
+38. Kontuan izanda "?" kardinalitatean "parametroa aukerakoa dela eta zero edo behin ager daitekela", zer egin behar da balioa parametro gisa sartzen ez bada?
+
+ 
+
+SQL VS. XQuery
+
+39. Erakutsi iezadazu adibide batekin nola egin dezaket XQuery-rekin SQL kontsulta bera. SQLn "from" XQueryn "for"-ren berdina izango al litzateke? SQLn "where" XQueryn "where" berdina izango litzateke? SQLs "select" XQueryn "return" balioen berdina izango al litzateke?

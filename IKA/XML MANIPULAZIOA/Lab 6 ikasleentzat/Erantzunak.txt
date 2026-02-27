@@ -1,0 +1,163 @@
+1. XQuery bat garatu editoreak euren akronimoekin izendatzeko: (Morgan Kaufman, MK) (Addison-Wesley, AW), etab. Demagun aldez aurretik ezagutzen dituzula honako dokumentu batean ager daitezkeen argitaletxeak:
+
+<pubAcronym>
+                    <publisher acronym="AW" name="Addison-Wesley"/>
+                    <publisher acronym="MK" name="Morgan Kaufman"/>
+                    <publisher acronym="PA" name="Paraninfo"/>
+ </pubAcronym>
+
+Definitu sarrera-parametro gisa argitaratzailea duen funtzio bat
+
+                   <publisher>  "Addison-Wesley"</publisher>
+
+eta beste <publisher> elementu itzultzen duena baina edukia akronimoarekin ordezkatzen dena:
+
+<publisher>  "AW". </publisher>
+
+Para empezar...
+
+declare function local:acronym (...) {...}
+
+<bib1>
+{for $book in doc("bibliography.xml")//book
+return  <book year="{$book/@year}">
+        {$book/title}
+        {local:acronym($book/publisher)}
+        </book>
+}
+</bib1>
+
+ ///////////////////////////////////////////////////////////////////////////////
+declare variable $acronim:=<pubAcronym>
+                    <publisher acronym="AW" name="Addison-Wesley"/>
+                    <publisher acronym="MK" name="Morgan Kaufman"/>
+                    <publisher acronym="PA" name="Paraninfo"/>
+ </pubAcronym>;
+
+declare function local:acronym ($acron as element(publisher)) as element(publisher){
+let $badago:= $acronim/publisher[@name/string()=$acron/text()]
+return
+<publisher>
+{if ($badago ) then
+$badago/@acronym/string()
+else
+$acron/text()}
+</publisher>
+};
+
+<bib1>
+{for $book in doc("bibliography.xml")//book
+return  <book year="{$book/@year}">
+        {$book/title}
+        {local:acronym($book/publisher)}
+        </book>
+}
+</bib1>
+
+2. 2.- Sortu XQuery funtzio bat, izenburu ezberdin baina egile berdinak (beharbada beste ordena batean) dituzten liburu bikoteak lortzen dituena. bibliography.xml fitxategirako, irteera antzeko bat lortu nahi dugu:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<bib>
+   <book-pair>
+      <author>
+            <last>Raquel</last>
+            <first>Aguirre</first>
+        </author>
+      <author>
+            <last>Stevens</last>
+            <first>W.</first>
+        </author>
+      <title>TCP/IP Illustrated</title>
+      <title>Segundo Libro </title>
+   </book-pair>
+   <book-pair>
+      <author>
+            <last>Stevens</last>
+            <first>W.</first>
+        </author>
+      <title>Advanced Programming in the Unix environment</title>
+      <title>Segundo Libro II</title>
+   </book-pair>
+</bib>
+declare namespace functx = "http://www.functx.com";
+declare function functx:sequence-deep-equal
+  ( $seq1 as element(author)* ,
+    $seq2 as element(author)* )  as xs:boolean {
+
+  every $i in 1 to max((count($seq1),count($seq2)))
+  satisfies deep-equal($seq1[$i],$seq2[$i])
+ } ;
+ declare function functx:sortauth($book as element(book)) as element(author)*{
+ for $a in $book/author 
+                 	order by $a/last, $a/first
+                 	 return $a
+ };
+ 
+ <bib>
+{
+    for $book1 in doc("bibliography.xml")//book
+    for  $book2 in doc("bibliography.xml")//book
+    let $aut1 := 	functx:sortauth($book1)
+    let $aut2 := 	functx:sortauth($book2)
+    where $book1 << $book2
+    	and not($book1/title = $book2/title)
+    	(: comprueba que el sistema comprueba el tipo de los argumentos :)
+   	and functx:sequence-deep-equal($aut1, $aut2) 
+    return
+        <book-pair>
+        {$aut1}
+            { $book1/title }
+            { $book2/title }
+        </book-pair>
+}
+</bib> 
+
+
+
+Kontsultatu eta ulertu deep-equal.xquery-en aurki dezakezun soluzioa (. Aldatu soluzioa errepikatutako kode zatia funtzio gisa jartzeko ("for $a in $book1/ ...)
+
+ 
+
+3. Honako zirriborro honek Fibonacciren segida lortzea du helburu:
+
+declare namespace functx = "http://www.functx.com";
+
+declare function functx:fibo .....
+
+let $seq := 1 to 10
+
+for $n in $seq
+
+return <fibo n="{$n}">{functx:fibo($n) }</fibo>
+
+ 
+
+Amaitu goiko kodea, irteera hau lortzeko
+
+<fibo n="1">1</fibo>
+<fibo n="2">1</fibo>
+<fibo n="3">2</fibo>
+<fibo n="4">3</fibo>
+<fibo n="5">5</fibo>
+<fibo n="6">8</fibo>
+<fibo n="7">13</fibo>
+<fibo n="8">21</fibo>
+<fibo n="9">34</fibo>
+<fibo n="10">55</fibo>
+
+
+declare namespace functx = "http://www.functx.com";
+
+declare function functx:fibo($seq as xs:integer ) as xs:integer{
+if($seq<=0) then
+0
+else if($seq =1) then 1
+else
+functx:fibo($seq - 1) + functx:fibo($seq - 2) 
+};
+
+let $seq := 1 to 10
+
+for $n in $seq
+
+return <fibo n="{$n}">{functx:fibo($n) }</fibo>

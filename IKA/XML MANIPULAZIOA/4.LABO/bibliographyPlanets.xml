@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bib xmlns="http://www.bibliography.org">
+    <book year="1994">
+        <title>The secretssssssssssssssssssssssssssssssssssssssss of Venus</title>
+        <author>
+            <last>Stevens</last>
+            <first>W.</first>
+        </author>
+        <author>
+            <last>Raquel</last>
+            <first>Aguirre</first>
+        </author>
+        <publisher>Addison-Wesley</publisher>
+        <price>65.95</price>
+    </book>
+    <book year="1992">
+        <title>The secrets of Mercury</title>
+        <author>
+            <last>Stevens</last>
+            <first>W.</first>
+        </author>
+        <publisher>Addison-Wesley</publisher>
+        <price>65.95</price>
+    </book>
+    <book year="2000">
+        <title>The unknown Earth</title>
+        <author>
+            <last>Abiteboul</last>
+            <first>Serge</first>
+        </author>
+        <author>
+            <last>Buneman</last>
+            <first>Peter</first>
+        </author>
+        <author>
+            <last>Suciu</last>
+            <first>Dan</first>
+        </author>
+        <publisher>Morgan_Kaufmann_Publishers</publisher>
+        <price>39.95</price>
+    </book>   
+    <book year="1999">
+        <title>Mars Attack</title>
+        <author>
+            <last>Suciu</last>
+            <first>Dan</first>
+        </author>
+        <editor>
+            <last>Gerbarg</last>
+            <first>Darcy</first>
+        </editor>
+        <publisher>Morgan_Kaufmann_Publishers</publisher>
+        <price>129.95</price>
+    </book>
+</bib>
+
